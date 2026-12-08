@@ -26,5 +26,7 @@
   "HIM_FREETEXT_376499": "U9: Unterbrechung|U9: Die Linie fährt aufgrund eines Schadensereignisses nicht zwischen Walther-Schreiber-Platz und Zoologischer Garten.",
   "HIM_FREETEXT_376501": "U9: Fahrten von einem Gleis|U9: Die Linie fährt aufgrund eines Schadensereignisses zwischen Friedrich-Wilhelm-Platz und Bundesplatz in beide Richtungen nur vom Gleis Richtung Osloer Straße.",
   "HIM_FREETEXT_376505": "U9: Unterbrechung|U9: Die Linie fährt aufgrund eines Schadensereignisses nicht zwischen Walther-Schreiber-Platz und Güntzelstraße.",
-  "HIM_FREETEXT_376647": "U7: Unterbrechung wegen Notarzt-Einsatz|U7: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Berliner Straße und Richard-Wagner-Platz, es ist aber ein SEV mit Bussen eingerichtet.."
+  "HIM_FREETEXT_376647": "U7: Unterbrechung wegen Notarzt-Einsatz|U7: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Berliner Straße und Richard-Wagner-Platz, es ist aber ein SEV mit Bussen eingerichtet..",
+  "HIM_FREETEXT_378256": "Unterbrechung|U9: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen U Walther-Schreiber-Platz und S+U Rathaus Steglitz. Bitte nutzen Sie die Buslinien M48, M85, 186 zur Weiterfahrt.",
+  "HIM_FREETEXT_378255": "U9: Unterbrechung|U9: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Rathaus Steglitz und Walther-Schreiber-Platz."
 }
