@@ -35,5 +35,6 @@
   "HIM_FREETEXT_378757": "U7: Unterbrechung|U7: Die Linie fährt aufgrund eines Polizei-Einsatzes nicht zwischen Fehrbelliner Platz und Jakob-Kaiser-Platz.",
   "HIM_FREETEXT_378760": "U5: Unterbrechung|U5: Die Linie fährt aufgrund eines Polizei-Einsatzes nicht zwischen Kaulsdorf-Nord und Hönow.",
   "HIM_FREETEXT_379013": "U9: Unterbrechung|U9: Die Linie fährt aufgrund eines Feuerwehr-Einsatzes nicht zwischen Spichernstraße und Zoologischer Garten.",
-  "HIM_FREETEXT_379067": "U6: Unterbrechung|U6: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen Alt-Mariendorf und Alt-Tegel."
+  "HIM_FREETEXT_379067": "U6: Unterbrechung|U6: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen Alt-Mariendorf und Alt-Tegel.",
+  "HIM_FREETEXT_379068": "Störung beendet|U6: Die Störung ist beendet. Die Linie fährt noch unregelmäßig."
 }
