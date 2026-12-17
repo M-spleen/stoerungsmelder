@@ -40,5 +40,7 @@
   "HIM_FREETEXT_379319": "U5: Unterbrechung|U5: Die Linie fährt aufgrund eines Feuerwehr-Einsatzes nicht zwischen Schillingstraße und Frankfurter Allee.",
   "HIM_FREETEXT_379384": "Unterbrechung|U1: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen U Wittenbergplatz und U Nollendorfplatz. Bitte nutzen Sie die U3 zur Überbrückung.",
   "HIM_FREETEXT_379628": "U3: Unterbrechung|U3: Die Linie fährt aufgrund eines Feuerwehr-Einsatzes nicht zwischen Breitenbachplatz und Fehrbelliner Platz.",
-  "HIM_FREETEXT_379658": "U7: Unterbrechung|U7: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Berliner Straße und Fehrbelliner Platz."
+  "HIM_FREETEXT_379658": "U7: Unterbrechung|U7: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Berliner Straße und Fehrbelliner Platz.",
+  "HIM_FREETEXT_380102": "U6: Unterbrechung|U6: Die Linie fährt aufgrund eines Schadensereignisses nicht zwischen Afrikanische Straße und Kurt-Schumacher-Platz.",
+  "HIM_FREETEXT_380104": "U6: Kein Halt: in Seestraße|U6: Die Linie hält aufgrund eines Schadensereignisses nicht in Seestraße."
 }
