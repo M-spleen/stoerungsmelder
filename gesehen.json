@@ -49,5 +49,6 @@
   "HIM_FREETEXT_380175": "U6: Kein Halt: in Seestraße|U6: Die Linie hält aufgrund eines Schadensereignisses nicht in Seestraße.",
   "HIM_FREETEXT_380407": "U8: Unterbrechung|U8: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen Hermannstraße und Boddinstraße.",
   "HIM_FREETEXT_380467": "U5: Unterbrechung|U5: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen Schillingstraße und Frankfurter Allee.",
-  "HIM_FREETEXT_380490": "U7: Unterbrechung|U7: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen Möckernbrücke und Berliner Straße."
+  "HIM_FREETEXT_380490": "U7: Unterbrechung|U7: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen Möckernbrücke und Berliner Straße.",
+  "HIM_FREETEXT_380551": "U3: Unterbrechung|U1, U3: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Nollendorfplatz und Möckernbrücke."
 }
