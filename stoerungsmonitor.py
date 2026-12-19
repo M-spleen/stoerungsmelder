@@ -23,7 +23,7 @@ NTFY_ICON = "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Bvg-logo.s
 POLL_SECONDS = 300          # Pause zwischen zwei Abrufen
 BLOCK_PAUSE_SECONDS = 1800  # Pause nach einer Sperre (HTTP 403)
 STATE_FILE = Path(__file__).with_name("gesehen.json")
-API_URL = "https://www.bvg.de/disruption-reports-service/disruptions/v1/de?type=all&timeFrame=TODAY&page="
+API_URL = "https://www.bvg.de/disruption-reports-service/disruptions/v1/{lang}?type=all&timeFrame=TODAY&page="
 LINE_FILTER = re.compile(r"^U\d+$")  # nur U-Bahn-Linien
 # ----------------------------------------------------------------------------
 
@@ -38,15 +38,15 @@ def clean_text(raw):
     return text
 
 
-def fetch_disruptions():
-    """Liefert eine Liste von U-Bahn-Meldungen:
+def fetch_disruptions(lang="de", dedupe=True):
+    """Liefert eine Liste von U-Bahn-Meldungen (lang = "de" oder "en"):
     {"id": str, "lines": ["U2", ...], "title": str, "text": str}
     """
     headers = {"User-Agent": "Mozilla/5.0", "Accept": "application/json"}
     result = []
     page, pages = 1, 1
     while page <= pages:
-        req = urllib.request.Request(API_URL + str(page), headers=headers)
+        req = urllib.request.Request(API_URL.format(lang=lang) + str(page), headers=headers)
         with urllib.request.urlopen(req, timeout=20) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         pages = data.get("numPages", 1)
@@ -58,7 +58,7 @@ def fetch_disruptions():
                 continue
             block = (el.get("content") or [{}])[0]
             title = block.get("headline", "Störung")
-            if any(r["lines"] == lines and r["title"] == title for r in result):
+            if dedupe and any(r["lines"] == lines and r["title"] == title for r in result):
                 continue  # gleiche Meldung doppelt
             result.append({
                 "id": el["id"],
@@ -70,6 +70,24 @@ def fetch_disruptions():
         if page <= pages:
             time.sleep(1)  # zwischen den Seiten kurz warten
     return result
+
+
+def fetch_english_texts():
+    """Holt dieselben Meldungen auf Englisch: {id: englischer Text}. Bei Fehler leer (dann nur Deutsch)."""
+    try:
+        return {item["id"]: item["text"] for item in fetch_disruptions("en", dedupe=False)}
+    except Exception as exc:
+        print(f"[{time.strftime('%H:%M')}] Englische Texte nicht verfügbar: {exc}")
+        return {}
+
+
+def daisy_text(item, english):
+    """DAISY-Format: 'U1, U3: Deutscher Text // U1, U3: English text'"""
+    lines = ", ".join(item["lines"])
+    text = f"{lines}: {item['text']}"
+    if english and english.strip() and english.strip() != item["text"]:
+        text += f" // {lines}: {english.strip()}"
+    return text
 
 
 def send_ntfy(title, message, priority=4):
@@ -114,6 +132,7 @@ def check_once(first_run):
     seen = load_seen()
     items = fetch_disruptions()
     sent = 0
+    en_texts = None  # englische Texte erst holen, wenn wirklich etwas gesendet wird
     for item in items:
         # Fingerabdruck aus Titel und Text: neue ODER geänderte Meldungen lösen aus
         fingerprint = item["title"] + "|" + item["text"]
@@ -121,7 +140,9 @@ def check_once(first_run):
             continue
         lines = ", ".join(item["lines"])
         if not first_run:  # beim allerersten Lauf nur merken, nichts senden
-            send_ntfy(f"{lines}: {item['title']}", item["text"])
+            if en_texts is None:
+                en_texts = fetch_english_texts()
+            send_ntfy(f"{lines}: {item['title']}", daisy_text(item, en_texts.get(item["id"])))
             sent += 1
             print(f"[{time.strftime('%H:%M')}] Gesendet: {lines} - {item['title']}")
         seen[item["id"]] = fingerprint
@@ -171,13 +192,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-{
-  "e9a36533-1045-40ed-9a5d-e04ab97caf89": "Kein Halt: U Senefelderplatz|Aufgrund von Bauarbeiten hält U2 Richtung S+U Pankow nicht an U Senefelderplatz. Um U Senefelderplatz zu erreichen, fahren Sie bitte bis zum nächsten U-Bahnhof U Eberswalder Straße und von dort wieder zurück.",
-  "ee28879a-f062-4c3f-94fa-0b9da0898fde": "Nur Nachts: Ersatzverkehr|nur Sonntag bis Donnerstag, jeweils 22:00 Uhr bis 01:30 Uhr Ersatzverkehr U2 zwischen U Bismarckstraße U Zoologischer Garten Freitag und Samstag fährt die U2 wie gewohnt. Achtung Bitte beachten Sie die Unterbrechung Wittenbergplatz.",
-  "HIM_FREETEXT_365466": "Kein Halt: Podbielskiallee|U3: Die Linie hält aufgrund von Bauarbeiten Richtung Krumme Lanke nicht im Bahnhof Podbielskiallee. Um den Bahnhof zu erreichen, fahren Sie bitte bis zum nächsten Bahnhof Dahlem-Dorf und von dort wieder zurück.",
-  "a6954db9-f2fc-4acb-8724-394edcca34f7": "Sperrung wegen Bauarbeiten|nur Sonntag bis Donnerstag, jeweils 22:00 Uhr bis 01:30 Uhr Aufgrund von Bauarbeiten wird die U5 zwischen Tierpark und Elsterwerdaer Platz unterbrochen. Die Linie fährt U5 zwischen Hauptbahnhof Tierpark sowie zwischen Elsterwerdaer Platz Hönow. Zwischen Elsterwerdaer Platz Hönow ist ein Umstieg in Kaulsdorf-Nord erforderlich. Ersatzverkehr Ersatzverkehr U5 zwischen Tierpark Elsterwerdaer Platz. Shuttle U5 zwischen Biesdorf Süd Elsterwerdaer Platz. Freitag und Samstag fährt die U5 wie gewohnt. BVG-Herzensprojekte",
-  "ef3b5e69-9734-42c0-aaa5-e3b48f2c242e": "Ersatzverkehr|Die Linie fährt U6 U Alt-Mariendorf U Kurt-Schumacher-Platz Ersatzverkehr U6 U Kurt-Schumacher-Platz U Alt-Tegel Hintergründe zum Bauvorhaben: U6-Nord Streckensanierung | BVG",
-  "9397cf54-0531-42de-b551-1df0650c5740": "Kein Halt: U Seestraße|Aufgrund von Bauarbeiten hält U6 Richtung U Alt-Mariendorf nicht an U Seestraße. Um U Seestraße zu erreichen, fahren Sie bitte bis zum nächsten U-Bahnhof U Leopoldplatz und von dort wieder zurück.",
-  "74a7b636-6daf-4687-9454-675f5a7c74af": "Kein Halt: U Güntzelstraße|Aufgrund von Bauarbeiten hält U9 Richtung Osloer Straße nicht an Güntzelstraße. Um U Güntzelstraße zu erreichen, fahren Sie bitte bis zum nächsten U-Bahnhof Spichernstraße und von dort wieder zurück. Gilt nicht 22:30 Uhr bis 1:00 Uhr, Sonntag bis Donnerstag"
-}
