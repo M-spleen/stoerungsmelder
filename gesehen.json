@@ -58,5 +58,6 @@
   "HIM_FREETEXT_381431": "U7: Unterbrechung|U7: Die Linie fährt aufgrund eines Schadensereignisses nicht zwischen Rohrdamm und Rathaus Spandau.",
   "HIM_FREETEXT_381520": "U7: Unterbrechung|U7: Die Linie fährt aufgrund eines Polizei-Einsatzes nicht zwischen Hermannplatz und Mehringdamm.",
   "HIM_FREETEXT_381581": "U6: Unterbrechung|U6: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Stadtmitte und Unter den Linden.",
-  "HIM_FREETEXT_382120": "U7: Kein Halt: in Britz-Süd|U7: Die Linie hält aufgrund eines Notarzt-Einsatzes nicht in Britz-Süd."
+  "HIM_FREETEXT_382120": "U7: Kein Halt: in Britz-Süd|U7: Die Linie hält aufgrund eines Notarzt-Einsatzes nicht in Britz-Süd.",
+  "HIM_FREETEXT_382139": "U5: Fahrten von einem Gleis|U5: Aufgrund einer Betriebsstörung fahren alle Züge in beide Richtungen nur vom Gleis Richtung Hauptbahnhof."
 }
