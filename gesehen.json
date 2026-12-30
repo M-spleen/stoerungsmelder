@@ -59,5 +59,8 @@
   "HIM_FREETEXT_381520": "U7: Unterbrechung|U7: Die Linie fährt aufgrund eines Polizei-Einsatzes nicht zwischen Hermannplatz und Mehringdamm.",
   "HIM_FREETEXT_381581": "U6: Unterbrechung|U6: Die Linie fährt aufgrund eines Notarzt-Einsatzes nicht zwischen Stadtmitte und Unter den Linden.",
   "HIM_FREETEXT_382120": "U7: Kein Halt: in Britz-Süd|U7: Die Linie hält aufgrund eines Notarzt-Einsatzes nicht in Britz-Süd.",
-  "HIM_FREETEXT_382139": "U5: Fahrten von einem Gleis|U5: Aufgrund einer Betriebsstörung fahren alle Züge in beide Richtungen nur vom Gleis Richtung Hauptbahnhof."
+  "HIM_FREETEXT_382139": "U5: Fahrten von einem Gleis|U5: Aufgrund einer Betriebsstörung fahren alle Züge in beide Richtungen nur vom Gleis Richtung Hauptbahnhof.",
+  "HIM_FREETEXT_382111": "Einschränkungen zum Jahreswechsel|Am 31. Dezember 2026 kommt es zwischen ca. 16:00 Uhr und 01:00 Uhr auf den Linien U5, U6 und U8 zu Einschränkungen. U5: Kein Halt am Brandenburger Tor. Die U5 fährt zeitweise nur zwischen Alexanderplatz und Hönow. Am Alexanderplatz und Roten Rathaus sind einige Ausgänge geschlossen.",
+  "HIM_FREETEXT_382112": "Einschränkungen zum Jahreswechsel|Am 31. Dezember 2026 kommt es zwischen ca. 16:00 Uhr und 01:00 Uhr auf den Linien U5, U6 und U8 zu Einschränkungen. U6: Kein Halt am Bahnhof Unter den Linden.",
+  "HIM_FREETEXT_382113": "Einschränkungen zum Jahreswechsel|Am 31. Dezember 2026 kommt es zwischen ca. 16:00 Uhr und 01:00 Uhr auf den Linien U5, U6 und U8 zu Einschränkungen. U8: Am Alexanderplatz sind einige Ausgänge geschlossen. Der Zugang über die U2 und der Umstieg zur S-Bahn bleiben möglich."
 }
