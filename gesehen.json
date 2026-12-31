@@ -66,5 +66,6 @@
   "HIM_FREETEXT_382189": "Unterbrechung|U6: Die Linie fährt aufgrund eines Polizei-Einsatzes nicht zwischen U Reinickendorfer Straße und U Kurt-Schumacher-Platz.",
   "HIM_FREETEXT_382188": "U6: Unterbrechung|U6: Die Linie fährt aufgrund einer Betriebsstörung nicht zwischen Reinickendorfer Straße und Kurt-Schumacher-Platz.",
   "HIM_FREETEXT_380999": "Einige Fahrten entfallen|U5: Die Linie fährt derzeit zwischen nicht S+U Hauptbahnhof und S+U Alexanderplatz.",
-  "HIM_FREETEXT_382206": "U5: Kein Halt: in Brandenburger Tor|U5: Die Linie hält aufgrund eines Polizei-Einsatzes nicht in Brandenburger Tor."
+  "HIM_FREETEXT_382206": "U5: Kein Halt: in Brandenburger Tor|U5: Die Linie hält aufgrund eines Polizei-Einsatzes nicht in Brandenburger Tor.",
+  "HIM_FREETEXT_382209": "Kein Halt: S+U Brandenburger Tor|U5: Die Linie hält aufgrund eines Polizei-Einsatzes nicht im Bahnhof S+U Brandenburger Tor."
 }
